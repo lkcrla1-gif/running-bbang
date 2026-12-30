@@ -16,6 +16,8 @@ const Snd={on:localStorage.snd!=='0',ac:null,mt:0,
  magic(){[784,988,1175,1568,1976].forEach((f,i)=>this.tone(f,.2,{at:this.ac&&this.ac.currentTime+i*.05,w:'sine',v:.16}))},
  item(){this.tone(660,.1,{w:'square',v:.1});this.tone(990,.16,{at:this.ac&&this.ac.currentTime+.08,w:'square',v:.1})},
  ice(){this.tone(1900,.4,{to:700,w:'sine',v:.15});this.noise(.25,5000,.25)},
+ lose(){[392,370,349,311].forEach((f,i)=>this.tone(f,i===3?.9:.26,{at:this.ac&&this.ac.currentTime+i*.28,to:i===3?247:f*.97,w:'sawtooth',v:.12}))},
+ drum(){for(const d of[0,.3])this.tone(130,.4,{at:this.ac&&this.ac.currentTime+d,to:42,w:'sine',v:.6});this.noise(.5,1400,.35,{at:this.ac&&this.ac.currentTime+.3});[523,659,784,1047].forEach(f=>this.tone(f,.7,{at:this.ac&&this.ac.currentTime+.45,w:'square',v:.06}))},
  win(){[523,659,784,1047,784,1047].forEach((f,i)=>{const at=this.ac&&this.ac.currentTime+i*.12;this.tone(f,i===5?.8:.16,{at,w:'square',v:.13});this.tone(f/2,.2,{at,v:.2})})},
  // 달리는 동안 흐르는 노래(직접 지은 가락)
  mus(play){this.play=play;this.step=0;if(this.ac)this.mt=this.ac.currentTime+.05},
