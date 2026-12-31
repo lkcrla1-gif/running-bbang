@@ -11,7 +11,9 @@ const A=[
  {id:'dog',n:'강아지',nick:'뭉치',s:4,c:'#fff0d6',d:'#b98a58',l:'#ffffff',ear:'flop',ec:'#c98f58'},
  {id:'rabbit',n:'토끼',nick:'깡총이',s:5,c:'#fff7fa',d:'#cf94a8',l:'#ffffff',ear:'long',ec:'#ffbfd0'},
  {id:'tiger',n:'호랑이',nick:'어흥이',s:5,c:'#ffbe55',d:'#a8661c',l:'#fff6e2',ear:'round',ec:'#fff0d0'},
- {id:'horse',n:'말',nick:'달그닥',s:5,c:'#d99a6c',d:'#87512f',l:'#ffe9d2',ear:'horse',ec:'#ffcfb0'}];
+ {id:'horse',n:'말',nick:'달그닥',s:5,c:'#d99a6c',d:'#87512f',l:'#ffe9d2',ear:'horse',ec:'#ffcfb0'},
+ {id:'dragon',n:'붉은용',nick:'화르르',s:5,c:'#f4513f',d:'#8f1f22',l:'#ffe0a0',ear:'horn',ec:'#ffb347'},
+ {id:'gold',n:'노란용',nick:'우르르',s:4,c:'#ffd43b',d:'#9c6a12',l:'#fff6cf',ear:'antler',ec:'#35c0b2'}];
 const TAU=Math.PI*2;
 const PER={
  turtle:{sk:'등껍질 회오리',hx:30,hy:-53,w:45,h:38,k:.98,jp:4,mood:['run','run','pant','run'],say:['허허, 서두르면 넘어져','나도… 간다…!','천천히… 빨리!'],win:'허허, 꾸준함이 최고지'},
@@ -25,7 +27,9 @@ const PER={
  dog:{sk:'뼈다귀 추격전',hx:22,hy:-74,w:48,h:44,k:1,jp:12,mood:['pant','happy','pant','run'],say:['신난다! 멍!','공 어디 있어?!','같이 가! 멍멍!'],win:'멍! 칭찬해 줘!'},
  rabbit:{sk:'달나라 점프',hx:22,hy:-74,w:44,h:43,k:.95,jp:30,mood:['run','happy','run','try'],say:['깡총! 깡총!','낮잠은 안 잘 거야!','당근 내놔~!'],win:'이번엔 안 잤지!'},
  tiger:{sk:'천둥 포효',hx:22,hy:-74,w:56,h:46,k:1.08,jp:12,mood:['try','run','try','run'],say:['어흥! 비켜라!','내가 왕이다!','크아아앙!'],win:'어흥! 내가 왕!'},
- horse:{sk:'유니콘 변신',hx:22,hy:-102,w:39,h:50,k:1.14,jp:15,mood:['run','run','try','happy'],say:['내 갈기 봤어?','다그닥 다그닥!','이히히힝!'],win:'이히힝! 멋지지?'}};
+ horse:{sk:'유니콘 변신',hx:22,hy:-102,w:39,h:50,k:1.14,jp:15,mood:['run','run','try','happy'],say:['내 갈기 봤어?','다그닥 다그닥!','이히히힝!'],win:'이히힝! 멋지지?'},
+ dragon:{sk:'불꽃 브레스',hx:22,hy:-76,w:50,h:43,k:1.06,jp:16,mood:['run','try','happy','run'],say:['화르르르~!','라면 물 끓여 줄까?','나 전설의 용이야!'],win:'크앙! 전설의 승리!'},
+ gold:{sk:'번개 구름타기',hx:22,hy:-76,w:47,h:42,k:1.04,jp:14,mood:['happy','run','pant','try'],say:['여의주 본 사람?','오늘 날씨는 번개!','구름 택시 불렀어!'],win:'우르릉 쾅! 이겼다!'}};
 for(const a of A)Object.assign(a,PER[a.id]);
 function el(g,x,y,rx,ry,f,s,w=3,rot=0){g.beginPath();g.ellipse(x,y,rx,ry,rot,0,TAU);if(f){g.fillStyle=f;g.fill()}if(s){g.strokeStyle=s;g.lineWidth=w;g.stroke()}}
 function pth(g,d,f,s,w=3){const p=new Path2D(d);if(f){g.fillStyle=f;g.fill(p)}if(s){g.strokeStyle=s;g.lineWidth=w;g.lineJoin=g.lineCap='round';g.stroke(p)}}
@@ -38,8 +42,12 @@ function stalkEye(g,a,m,ex){el(g,0,0,14,14.5,'#fff',a.d,3);
 function ears(g,a,sw,front,ex){
  const e=(x,y,r,fn,sx=1)=>at(g,x,y,r,fn,sx);
  if(a.ear==='flop'){if(!front)return;const f=()=>pth(g,'M0-6C-20-10-30 14-24 36C-20 48-4 46 2 30C6 18 8 2 0-6Z',a.ec,a.d);e(-30,-26,.12+sw,f);e(44,-26,-.12+sw,f,-1);return}
+ if(a.ear==='antler'&&front){for(const m of[1,-1])e(m>0?-6:24,17,sw*.5*m,()=>pth(g,'M0 0Q-18-6-28 6Q-36 16-48 8',null,'#d98a1f',3.6),m);return} // 긴 수염
  if(front)return;
+ if(a.ear==='antler')for(const m of[1,-1]){e(m>0?-20:27,-34,(-.12+sw*.2)*m,()=>{for(const[c,w]of[['#7a4a22',11],['#c98a4a',5.5]])pth(g,'M2 6Q-8-12-10-34M-6-12Q-20-14-25-25M-8-22Q2-26 4-36',null,c,w)},m)}
  if(a.ear==='round'){for(const x of[-32,42]){el(g,x,-34,17,17,a.id==='panda'?a.ec:a.c,a.id==='panda'?'#37323f':a.d);if(a.id!=='panda')el(g,x,-33,9,9,a.ec)}}
+ if(a.ear==='horn')for(const m of[1,-1]){e(m>0?-46:52,2,(.1+sw*.6)*m,()=>{pth(g,'M8-12L-24-20L-14-6L-26 2L-12 6L-16 16L8 12Z',a.ec,a.d,2.8)},m);
+  e(m>0?-20:27,-32,(-.2+sw*.2)*m,()=>{pth(g,'M-10 8C-16-10-24-20-34-26C-14-32 8-20 11 5Z','#ffd451','#a8691a',3);pth(g,'M-13-6l13-8M-20-16l9-7',null,'#d99a2b',2.5)},m)}
  if(a.ear==='cat')for(const m of[1,-1])e(m>0?-26:33,-28,(-.18+sw*.4)*m,()=>{pth(g,'M-18 8C-17-14-10-30-4-32C4-30 16-12 20 6Z',a.c,a.d);pth(g,'M-9 4C-8-8-5-18-3-20C2-17 8-6 10 3Z',a.ec)},m);
  if(a.ear==='tri')for(const m of[1,-1])e(m>0?-28:38,-28,(-.3+sw*.6)*m,()=>pth(g,'M-15 8C-18-10-12-24-6-24C6-22 14-8 16 6Z',a.ec,a.d),m);
  if(a.ear==='long')for(const m of[1,-1])e(m>0?-14:24,-34,(m>0?-.32:.05)+sw*1.5,()=>{pth(g,'M-13 8C-20-26-14-62 0-64C14-62 18-26 13 8Z',a.c,a.d);pth(g,'M-6 2C-10-24-7-50 0-52C7-50 9-24 6 2Z',a.ec)});
@@ -62,8 +70,10 @@ function eye(g,a,m){const lash=(x,y,k=1)=>pth(g,`M${m*x} ${y}l${m*7*k} ${-5*k}M$
  case'dog':el(g,0,0,9.6,10.4,'#7a4a2a');el(g,.5,.6,6.4,7.4,'#2e1c14');el(g,3,-3.6,3.5,3.7,'#fff');el(g,-3,4,1.8,1.8,'#fff');break; // 순한 밤색 눈
  case'rabbit':el(g,0,0,8.6,13.4,'#d6446f');el(g,0,-1.5,6.2,9.5,'#7d1f42');el(g,0,7,5,4,'#ff9dbb');el(g,2.8,-5.4,3.9,4.8,'#fff');el(g,-2.6,3,1.7,1.9,'#fff');lash(7,-8);break; // 길쭉한 분홍 눈
  case'tiger':el(g,0,1,11.5,11.5,'#ffe95e','#5c3410',3);el(g,1,1.5,7,8.4,'#2c1a10');el(g,4,-2,3.2,3.4,'#fff');el(g,-1.5,5.5,1.7,1.7,'#fff');break; // 부리부리한 노란 눈
- case'horse':el(g,0,0,9.6,12.5,'#4f86d8','#2a3557',2);el(g,.4,0,6.4,9,'#18243f');el(g,3,-4.4,3.5,4,'#fff');el(g,-2.6,5,1.8,2,'#fff');lash(7,-6,1.15);break}} // 속눈썹 긴 파란 눈
-const EP={turtle:[19,-1],snail:[0,0],penguin:[20,-2],chick:[24,0],panda:[21,2],pig:[23,-3],hamster:[21,-3],cat:[22,-1],dog:[19,-3],rabbit:[19,1],tiger:[23,-3],horse:[18,-13]};
+ case'horse':el(g,0,0,9.6,12.5,'#4f86d8','#2a3557',2);el(g,.4,0,6.4,9,'#18243f');el(g,3,-4.4,3.5,4,'#fff');el(g,-2.6,5,1.8,2,'#fff');lash(7,-6,1.15);break;
+ case'dragon':el(g,0,0,10.5,12,'#46dcd2','#0f5a66',2.6);el(g,0,4.5,7,5,'#b6fff0');el(g,.6,0,3,9.6,'#14232e');el(g,3.6,-4.6,3.2,3.6,'#fff');lid(10.5,12,-6,'#f4513f',-.34);break;
+ case'gold':el(g,0,0,11,12.5,'#8d55e0','#4a2585',2.6);el(g,0,5.5,7.5,5,'#d3a8ff');el(g,.5,-.5,5.6,7,'#2a1450');pth(g,'M4-10l1.6 3.6l3.6 1.6l-3.6 1.6l-1.6 3.6l-1.6-3.6l-3.6-1.6l3.6-1.6Z','#fff');el(g,-3.6,4.4,2,2,'#fff');break}} // 속눈썹 긴 파란 눈
+const EP={turtle:[19,-1],snail:[0,0],penguin:[20,-2],chick:[24,0],panda:[21,2],pig:[23,-3],hamster:[21,-3],cat:[22,-1],dog:[19,-3],rabbit:[19,1],tiger:[23,-3],horse:[18,-13],dragon:[21,-5],gold:[21,-4]};
 function face(g,a,ex){
  const X=9,[E,ey]=EP[a.id],big=a.id==='chick'?1.4:1;
  if(a.id!=='tiger'&&a.id!=='cat'){el(g,X-a.w*.68,15,9*big,6.5*big,'rgba(255,110,135,.5)');el(g,X+a.w*.6,15,8*big,6.5*big,'rgba(255,110,135,.5)')}
@@ -96,11 +106,14 @@ function face(g,a,ex){
  case'cat':pth(g,`M${X-5} 9H${X+5}L${X} 14Z`,'#ff8fa8','#ff8fa8',2);if(open||ex==='dizzy')mouth(X,13,.8);else pth(g,`M${X-9} 16Q${X-4} 21 ${X} 15Q${X+6} 21 ${X+13} 12`,null,'#6b4340',3);break;
  case'tiger':pth(g,`M${X-8} 6H${X+8}L${X} 14Z`,'#e0726a','#8a4b1c',2.5);mouth(X,14,1.25);if(!open)pth(g,`M${X-9} 19l3 8l4-7ZM${X+9} 19l-3 8l-4-7Z`,'#fff','#8a4b1c',1.8);break;
  case'hamster':el(g,X,8,4,3,'#ff8fa8');mouth(X,10,.7);if(!open&&ex!=='dizzy')pth(g,`M${X-4.5} 15h9v7q-4.5 3-9 0ZM${X} 15v7`,'#fff',a.d,2);break;
+ case'gold':el(g,X,17,20,13,a.l,a.d,2.5);pth(g,`M${X-9} 9Q${X} 1 ${X+9} 9Q${X} 16 ${X-9} 9Z`,'#ff9a4d',a.d,2.2);mouth(X,14,.95);break;
+ case'dragon':el(g,X,17,25,15,a.l,a.d,2.5);el(g,X-9,10,3,3.8,'#c9602f');el(g,X+9,10,3,3.8,'#c9602f');mouth(X,16,1.05);if(!open&&ex!=='dizzy')pth(g,`M${X-10} 20l3 7l4-6ZM${X+10} 20l-3 7l-4-6Z`,'#fff',a.d,1.8);break;
  case'panda':el(g,X,12,6.5,4.6,'#3b3040');mouth(X,15,.85);if(ex==='run'||ex==='try'){pth(g,`M${X+4} 21L${X+34} 14`,null,'#4f9a45',3.5);pth(g,`M${X+24} 16Q${X+30} 2 ${X+42} 6Q${X+38} 16 ${X+24} 16ZM${X+30} 15Q${X+40} 14 ${X+46} 22Q${X+36} 26 ${X+30} 15Z`,'#7fce5f','#4f9a45',2)}break;
  default:if(a.id==='dog')el(g,X,9,10,7,'#33262b'),el(g,X-3,6.5,3,1.8,'rgba(255,255,255,.6)');else el(g,X,10,5.5,4,a.id==='cat'?'#ff8fa8':'#4a3436');mouth(X,14,a.id==='dog'?1.15:1)}
 }
 function headBase(g,a){
  if(a.id==='horse'){pth(g,'M-6-44C-40-50-60-20-50 14C-46 30-30 34-28 20C-26 0-20-26-6-44Z','#7a4528','#5c321c')}
+ if(a.id==='gold'){for(let i=0;i<9;i++){const t=2.0+i*.62;el(g,1+Math.cos(t)*43,2+Math.sin(t)*37,15,14,a.ec,'#1a7a72',3)}el(g,1,2,43,37,a.ec)} // 뭉게뭉게 갈기
  // 목에 두른 소품(얼굴 뒤)
  if(a.id==='dog')pth(g,'M-24 32H36L10 60Q4 63 0 58Z','#4aa3ff','#2b6cb3',3);
  if(a.id==='penguin'){pth(g,'M-20 34L-36 56L-20 58L-8 42Z','#e23b52','#a3243a',3);el(g,5,40,31,9,'#ff5a6e','#a3243a',3)}
@@ -118,6 +131,8 @@ function headBase(g,a){
  case'dog':el(g,X+24,-8,22,24,'#e0ad75',null,0,-.2);el(g,X,20,24,18,'#fff');break;
  case'tiger':pth(g,'M4-46h10l-5 24ZM-14-46l9 1l3 18ZM32-42l-9-2l-5 17Z','#8a4b1c');pth(g,'M-52-8l20 6l-19 4ZM-52 8l19 3l-15 7ZM58-8l-12 5l12 4Z','#8a4b1c');el(g,X,21,25,18,a.l);break;
  case'horse':pth(g,'M2-46L16-46L12-14Q9-8 6-14Z','#fff4e6');break;
+ case'gold':el(g,-24,-22,5,3.4,'#f2b61f');el(g,-33,-11,4,3,'#f2b61f');el(g,36,-20,4.5,3.2,'#f2b61f');break;
+ case'dragon':pth(g,'M3-46L12-28L3-14L-6-28Z','#ffb347');el(g,-26,-20,5,3.6,'#d93a30');el(g,-34,-10,4,3,'#d93a30');el(g,38,-16,4.5,3.4,'#d93a30');break;
  case'turtle':el(g,-22,-24,7,5,'#83c569');el(g,-34,-12,4,3.4,'#83c569');break;
  case'rabbit':case'chick':case'pig':case'snail':break}
  g.restore();hd(null,a.d);
@@ -126,6 +141,7 @@ function headBase(g,a){
  if(a.id==='pig'){for(let i=0;i<5;i++)el(g,-20+Math.cos(i*TAU/5)*7,-35+Math.sin(i*TAU/5)*7,5.5,5.5,'#fff','#e0a63a',2);el(g,-20,-35,4.5,4.5,'#ffcf3d')}
  if(a.id==='turtle')pth(g,'M8-37Q4-52 16-56Q30-54 24-44Q18-36 8-37Z','#7ccf6a','#3d7a47',2.8)
  if(a.id==='horse')pth(g,'M-14-44C-4-60 22-58 26-42C30-30 16-26 16-34C10-22-2-24 2-34C-8-26-18-34-14-44Z','#7a4528','#5c321c');
+ if(a.id==='gold')pth(g,'M-16-36Q-22-54-4-50Q0-64 12-52Q28-56 22-38Q14-26 4-34Q-6-24-16-36Z',a.ec,'#1a7a72',2.8);
  if(a.id==='hamster')pth(g,'M2-42q2-10 8-8M6-42q6-8 11-3',null,a.d,3);
  if(a.id==='panda'||a.id==='dog')pth(g,'M2-42q0-8 6-9M7-42q3-6 9-5',null,a.d,3);
  if(a.id==='cat'||a.id==='tiger'){pth(g,'M-32 14l-18-3M-32 21l-17 3M50 14l14-3M50 21l13 3',null,a.d,2)}
@@ -143,6 +159,8 @@ function head(g,a,ex,sw,o={}){ // 머리는 한 번 그려 두고 재사용한�
  if(bc){at(g,3,0,0,()=>pth(g,'M-48-20Q1-40 47-17L49-6Q1-28-50-8Z',bc,'rgba(70,30,50,.45)',2.5),(a.w-1)/49);el(g,14,-24,6.5,5.5,'#fff')}
  if(ex==='pant'){const w=Math.sin(t*19)*7,y=a.id==='horse'?33:a.two?21:a.id==='pig'?30:a.id==='turtle'||a.id==='snail'?19:23;pth(g,`M4 ${y}Q${-2-w*.3} ${y+12} ${-7} ${y+16+w}Q${2} ${y+25+w} ${8} ${y+15+w*.6}Q14 ${y+8} 14 ${y}Z`,'#ff8fa0','#c9566c',2.5)}
  ears(g,a,sw,1,ex)}
+// 붉은용 날개
+function dwing(g,r,k,far){at(g,-6,-52,r,()=>{pth(g,'M0 2L-10-42Q-14-54-26-54Q-54-50-72-24Q-56-30-48-16Q-38-26-28-8Q-16-16 0 2Z',far?'#d98a35':'#ffb347','#8f1f22',3);pth(g,'M-10-42Q-34-40-47-17M-10-42Q-24-28-28-9',null,'#c4562a',2.5)},k,k)}
 // 만화처럼 바퀴로 도는 다리
 function wheel(g,a,x,y,r,t){const c=a.two?'#ffa53d':a.leg||a.c,d=a.two?'#c96f1c':a.leg?'#37323f':a.d;el(g,x,y,r,r*.92,'rgba(255,255,255,.55)',d,2);g.lineCap='round';
  for(let i=0;i<4;i++){const q=t*34+i*Math.PI/2,X=x+Math.cos(q)*r*.86,Y=y+Math.sin(q)*r*.8;el(g,X,Y,7,6,c,d,2.5)}for(let i=0;i<2;i++){const q=t*34+i*Math.PI;g.beginPath();g.arc(x,y,r*.5,q,q+1.9);g.strokeStyle=d;g.lineWidth=3;g.stroke()}}
@@ -176,6 +194,8 @@ function animal(g,a,ph,o={}){
  const tw=S(ph*2)*.25+(o.ex==='happy'?S((o.t||0)*18)*.3:0);
  at(g,-38,-38,tw,()=>{switch(a.id){
   case'cat':case'tiger':pth(g,'M4 4Q-22 8-26-14Q-28-26-20-30',null,a.d,14);pth(g,'M4 4Q-22 8-26-14Q-28-26-20-30',null,a.c,8.5);if(a.id==='tiger')pth(g,'M-14 2l-3 5M-25-8l7-1M-25-20l6 1',null,'#8a4b1c',4);break;
+  case'gold':for(const[c,w]of[[a.d,14],[a.c,8.5]])pth(g,'M8 4Q-14 14-24 0Q-32-14-42-8Q-50-2-48-16',null,c,w);pth(g,'M-50-12L-62-34L-51-31L-55-52L-34-28L-45-30L-39-12Z','#fff07a','#c98a12',2.6);break;
+  case'dragon':for(const[c,w]of[[a.d,17],[a.c,11]])pth(g,'M8 6Q-24 14-34-6Q-39-18-33-28',null,c,w);pth(g,'M-33-24Q-50-32-40-50Q-37-42-32-44Q-32-54-24-60Q-26-48-20-42Q-16-28-33-24Z','#ffb347','#c4442a',2.5);break;
   case'dog':pth(g,'M4 4Q-20 4-22-16Q-10-22-8-10Q-6-4 6-6Z','#c98f58',a.d);break;
   case'rabbit':el(g,-3,0,12,11,'#fff',a.d);break;
   case'pig':pth(g,'M2 0q-12 4-12-5q2-8 8-2q2 8-12 6',null,a.d,4);break;
@@ -184,8 +204,10 @@ function animal(g,a,ph,o={}){
   default:el(g,0,2,8,7,a.id==='panda'?'#fff':a.c,a.d)}});
  if(a.id==='turtle'){el(g,-4,-24,36,16,a.l,a.d);pth(g,'M-46-24Q-44-66-6-66Q32-66 34-24Q-6-14-46-24Z','#6fb56a','#3d7a47');
   pth(g,'M-16-56h20l8 14l-8 14h-20l-8-14Z','#a5db7d','#4b8f50',2.5);pth(g,'M-24-42h-18M12-42h18M-16-56l-6-6M4-56l6-6M-16-28l-5 7M4-28l5 7',null,'#4b8f50',2.5);pth(g,'M-47-24Q-6-12 35-24',null,'#3d7a47',7);pth(g,'M-45-25Q-6-14 33-25',null,'#d7f0a4',3)}
- else{el(g,-4,-35,39,25,a.c,a.d);el(g,-2,-24,26,11,a.l);
+ else{if(a.id==='gold')for(let i=0;i<5;i++)el(g,-37+i*13,-53-Math.sin(i*.8)*6+S(ph*2+i)*2,10,10,a.ec,'#1a7a72',2.8);if(a.id==='dragon'){dwing(g,.5+S(ph*2)*.35*run+(o.fly||0)*S((o.t||0)*20)*.6,.8+(o.fly||0)*.5,1);pth(g,'M-40-46l2-17l12 9l5-16l11 13l8-15l9 16Z','#ffd451','#a8691a',2.6)}el(g,-4,-35,39,25,a.c,a.d);el(g,-2,-24,26,11,a.l);
   if(a.id==='panda'){g.save();g.beginPath();g.ellipse(-4,-35,37.5,23.5,0,0,TAU);g.clip();el(g,24,-34,15,34,'#4c4657');g.restore()}
+  if(a.id==='gold')pth(g,'M-20-28Q-2-21 18-27M-16-20Q-2-15 14-20',null,'#e5b84a',2.5);
+  if(a.id==='dragon'){pth(g,'M-20-28Q-2-21 18-27M-16-20Q-2-15 14-20',null,'#e0a85a',2.5);dwing(g,.1+S(ph*2+.5)*.4*run+(o.fly||0)*S((o.t||0)*20)*.75,.92+(o.fly||0)*.6)}
   if(a.id==='tiger')pth(g,'M-24-58l5 15M-12-60l3 16M-34-48l8 8',null,'#8a4b1c',5);
   if(a.id==='cat')pth(g,'M-24-56l4 11M-13-59l2 11',null,'#9aa3bd',5);
   if(a.id==='dog')el(g,-20,-46,15,10,'#e0ad75',null,0,-.4)}
