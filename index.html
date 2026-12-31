@@ -12,7 +12,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 #pick{flex-direction:column;gap:calc(2*var(--vh))}
 .top{display:flex;align-items:center;gap:calc(1.4*var(--vw));height:calc(14*var(--vh));flex:none}
 h1{font-size:calc(7.6*var(--vh));font-weight:900;color:#fff;letter-spacing:-.03em;text-shadow:calc(0.85*var(--vh)) calc(0.00*var(--vh)) 0 #e8637f,calc(0.79*var(--vh)) calc(0.33*var(--vh)) 0 #e8637f,calc(0.60*var(--vh)) calc(0.60*var(--vh)) 0 #e8637f,calc(0.33*var(--vh)) calc(0.79*var(--vh)) 0 #e8637f,calc(0.00*var(--vh)) calc(0.85*var(--vh)) 0 #e8637f,calc(-0.33*var(--vh)) calc(0.79*var(--vh)) 0 #e8637f,calc(-0.60*var(--vh)) calc(0.60*var(--vh)) 0 #e8637f,calc(-0.79*var(--vh)) calc(0.33*var(--vh)) 0 #e8637f,calc(-0.85*var(--vh)) calc(0.00*var(--vh)) 0 #e8637f,calc(-0.79*var(--vh)) calc(-0.33*var(--vh)) 0 #e8637f,calc(-0.60*var(--vh)) calc(-0.60*var(--vh)) 0 #e8637f,calc(-0.33*var(--vh)) calc(-0.79*var(--vh)) 0 #e8637f,calc(-0.00*var(--vh)) calc(-0.85*var(--vh)) 0 #e8637f,calc(0.33*var(--vh)) calc(-0.79*var(--vh)) 0 #e8637f,calc(0.60*var(--vh)) calc(-0.60*var(--vh)) 0 #e8637f,calc(0.79*var(--vh)) calc(-0.33*var(--vh)) 0 #e8637f;white-space:nowrap}
-.sub{flex:1;font-size:calc(4*var(--vh));color:#8a3f52;white-space:nowrap;overflow:hidden}
+.sub{flex:1;font-size:calc(4*var(--vh));color:#8a3f52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .b{height:calc(12.4*var(--vh));min-height:44px;padding:0 calc(2.4*var(--vh));border-radius:calc(6.2*var(--vh));background:#fff;font-size:calc(4.4*var(--vh));white-space:nowrap;box-shadow:0 calc(.9*var(--vh)) 0 rgba(110,60,60,.22)}
 .b:active{transform:translateY(calc(.6*var(--vh)));box-shadow:0 calc(.3*var(--vh)) 0 rgba(110,60,60,.22)}
 .go{background:#ff6f86;color:#fff;font-size:calc(5.6*var(--vh));padding:0 calc(4.4*var(--vh));box-shadow:0 calc(.9*var(--vh)) 0 #cf4660}.go:disabled{background:#dcc9c9;box-shadow:0 calc(.9*var(--vh)) 0 #bda9a9}
@@ -32,8 +32,16 @@ h1{font-size:calc(7.6*var(--vh));font-weight:900;color:#fff;letter-spacing:-.03e
 #list .last{background:#ff4f6d;color:#fff;font-size:calc(3.5*var(--vh));line-height:calc(5.6*var(--vh))}#list .last span{color:#ffe27a}
 #list .last u{box-shadow:0 0 0 calc(.35*var(--vh)) #fff}
 #list span{color:#e8637f;min-width:calc(5.4*var(--vh))}
+#home{flex-direction:column;align-items:center;gap:calc(2*var(--vh))}#home .top{position:absolute;right:max(calc(3*var(--vw)),calc(var(--sr) + 6px));top:calc(2.4*var(--vh))}
+#home h1{font-size:calc(13*var(--vh));line-height:1.2;margin-top:calc(7*var(--vh))}
+.two{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:calc(3*var(--vw));max-width:calc(170*var(--vh));padding-bottom:calc(3*var(--vh))}
+.two button{display:flex;flex-direction:column;align-items:center;min-width:0;min-height:0;border-radius:calc(7*var(--vh));background:rgba(255,255,255,.9);border:calc(1.1*var(--vh)) solid #ff6f86;padding:calc(1.5*var(--vh)) calc(1.5*var(--vh)) calc(3*var(--vh));box-shadow:0 calc(1.4*var(--vh)) 0 rgba(110,60,60,.22)}
+.two button:active{transform:translateY(calc(.8*var(--vh)))}#team{border-color:#3f8efc}
+.two canvas{flex:1;min-height:0;width:100%;height:0;pointer-events:none}.two b{font-size:calc(10*var(--vh));font-weight:900;line-height:1.2;color:#e8485f;pointer-events:none}#team b{color:#2f78e0}.two s{text-decoration:none;font-size:calc(4.3*var(--vh));pointer-events:none;white-space:nowrap}
+#ttl{white-space:nowrap}#list em{font-style:normal;margin-right:calc(.4*var(--vh))}
 .btns{display:flex;flex-direction:column;gap:calc(2.4*var(--vh))}
 </style></head><body><div id="stage"><canvas id="cv"></canvas>
-<div class="scr on" id="pick"><div class="top"><h1>편의점 런닝빵</h1><div class="sub" id="sub"></div><button class="b" id="full">크게</button><button class="b" id="snd"></button><button class="b" id="rnd">아무나</button><button class="b" id="all">모두</button><button class="b go" id="go">출발!</button></div><div id="grid"></div></div>
+<div class="scr on" id="home"><div class="top"><button class="b" id="full">크게</button><button class="b" id="snd"></button></div><h1>편의점 런닝빵</h1><div class="two"><button id="solo"><canvas></canvas><b>개인전</b><s>각자 달리기, 꼴찌가 쏜다!</s></button><button id="team"><canvas></canvas><b>팀전</b><s>30초 릴레이, 꼴찌팀이 쏜다!</s></button></div></div>
+<div class="scr" id="pick"><div class="top"><button class="b" id="home0">처음</button><h1 id="ttl"></h1><div class="sub" id="sub"></div><button class="b" id="tn"></button><button class="b" id="mix">팀 섞기</button><button class="b" id="rnd">아무나</button><button class="b" id="all">모두</button><button class="b go" id="go">출발!</button></div><div id="grid"></div></div>
 <div class="scr" id="res"><div id="list"></div><div class="btns"><button class="b go" id="again">한 번 더!</button><button class="b" id="back">친구 고르기</button></div></div></div>
-<script src="sim.js?v=261231103155"></script><script src="animals.js?v=261231103155"></script><script src="sound.js?v=261231103155"></script><script src="game.js?v=261231103155"></script></body></html>
+<script src="sim.js?v=261231105925"></script><script src="animals.js?v=261231105925"></script><script src="sound.js?v=261231105925"></script><script src="game.js?v=261231105925"></script></body></html>
