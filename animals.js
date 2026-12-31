@@ -1,17 +1,17 @@
 // 동물 12마리: 전부 코드로 직접 그린다. 발밑이 (0,0), 오른쪽을 보고 달린다.
 const A=[
- {id:'turtle',n:'OC 거북이',nick:'엉금이',s:1,c:'#9ddb7f',d:'#5a9a4b',l:'#e3f7c4',ear:'none'},
- {id:'snail',n:'OC 달팽이',nick:'느릿이',s:1,c:'#ffe0b0',d:'#c08a56',l:'#fff3da',ear:'stalk'},
- {id:'penguin',n:'OC 펭귄',nick:'뒤뚱이',s:2,c:'#5f7fc0',d:'#36508a',l:'#ffffff',ear:'none',two:1},
- {id:'chick',n:'OC 병아리',nick:'삐약이',s:2,c:'#ffe066',d:'#d9a01f',l:'#fff5bd',ear:'none',two:1},
- {id:'panda',n:'OC 판다',nick:'동글이',s:3,c:'#ffffff',d:'#6b6474',l:'#ffffff',ear:'round',ec:'#4c4657',leg:'#4c4657'},
- {id:'pig',n:'OC 돼지',nick:'꿀꿀이',s:3,c:'#ffc0cf',d:'#d97b95',l:'#ffe0e8',ear:'tri',ec:'#ff9fb6'},
- {id:'hamster',n:'OC 햄스터',nick:'볼빵이',s:3,c:'#f5c48a',d:'#b57a42',l:'#fffaf0',ear:'round',ec:'#ffb3b3'},
- {id:'cat',n:'OC 고양이',nick:'나비',s:4,c:'#c9cfe0',d:'#7c849e',l:'#ffffff',ear:'cat',ec:'#ffc2d0'},
- {id:'dog',n:'OC 강아지',nick:'뭉치',s:4,c:'#fff0d6',d:'#b98a58',l:'#ffffff',ear:'flop',ec:'#c98f58'},
- {id:'rabbit',n:'OC 토끼',nick:'깡총이',s:5,c:'#fff7fa',d:'#cf94a8',l:'#ffffff',ear:'long',ec:'#ffbfd0'},
- {id:'tiger',n:'OC 호랑이',nick:'어흥이',s:5,c:'#ffbe55',d:'#a8661c',l:'#fff6e2',ear:'round',ec:'#fff0d0'},
- {id:'horse',n:'OC 말',nick:'달그닥',s:5,c:'#d99a6c',d:'#87512f',l:'#ffe9d2',ear:'horse',ec:'#ffcfb0'}];
+ {id:'turtle',n:'거북이',nick:'엉금이',s:1,c:'#9ddb7f',d:'#5a9a4b',l:'#e3f7c4',ear:'none'},
+ {id:'snail',n:'달팽이',nick:'느릿이',s:1,c:'#ffe0b0',d:'#c08a56',l:'#fff3da',ear:'stalk'},
+ {id:'penguin',n:'펭귄',nick:'뒤뚱이',s:2,c:'#5f7fc0',d:'#36508a',l:'#ffffff',ear:'none',two:1},
+ {id:'chick',n:'병아리',nick:'삐약이',s:2,c:'#ffe066',d:'#d9a01f',l:'#fff5bd',ear:'none',two:1},
+ {id:'panda',n:'판다',nick:'동글이',s:3,c:'#ffffff',d:'#6b6474',l:'#ffffff',ear:'round',ec:'#4c4657',leg:'#4c4657'},
+ {id:'pig',n:'돼지',nick:'꿀꿀이',s:3,c:'#ffc0cf',d:'#d97b95',l:'#ffe0e8',ear:'tri',ec:'#ff9fb6'},
+ {id:'hamster',n:'햄스터',nick:'볼빵이',s:3,c:'#f5c48a',d:'#b57a42',l:'#fffaf0',ear:'round',ec:'#ffb3b3'},
+ {id:'cat',n:'고양이',nick:'나비',s:4,c:'#c9cfe0',d:'#7c849e',l:'#ffffff',ear:'cat',ec:'#ffc2d0'},
+ {id:'dog',n:'강아지',nick:'뭉치',s:4,c:'#fff0d6',d:'#b98a58',l:'#ffffff',ear:'flop',ec:'#c98f58'},
+ {id:'rabbit',n:'토끼',nick:'깡총이',s:5,c:'#fff7fa',d:'#cf94a8',l:'#ffffff',ear:'long',ec:'#ffbfd0'},
+ {id:'tiger',n:'호랑이',nick:'어흥이',s:5,c:'#ffbe55',d:'#a8661c',l:'#fff6e2',ear:'round',ec:'#fff0d0'},
+ {id:'horse',n:'말',nick:'달그닥',s:5,c:'#d99a6c',d:'#87512f',l:'#ffe9d2',ear:'horse',ec:'#ffcfb0'}];
 const TAU=Math.PI*2;
 const PER={
  turtle:{sk:'등껍질 회오리',hx:30,hy:-53,w:45,h:38,k:.98,jp:4,mood:['run','run','pant','run'],say:['허허, 서두르면 넘어져','나도… 간다…!','천천히… 빨리!'],win:'허허, 꾸준함이 최고지'},

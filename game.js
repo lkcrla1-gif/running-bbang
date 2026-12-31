@@ -260,9 +260,9 @@ function home(now){const t=now/1000;for(const[id,ks]of[['solo',[9,0,11]],['team'
  if(id==='team'){const p=(t*.8)%2,k=Math.min(1,p%1*1.6),x=(Math.floor(p)-1+k)*108+34,G=g;g=q;at(q,x+8,-18-Math.sin(k*Math.PI)*125,k*TAU,onigiri,1.3,1.3);g=G}}}
 function cards(now){for(const a of A){const c=a.cc,w=c.clientWidth,h=c.clientHeight;if(!w)continue;const d=Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
  const q=c.getContext('2d'),on=a.card.classList.contains('on'),t=now/1000,hq=(now-(a.hop||-1e9))/450,up=hq<1?Math.sin(hq*Math.PI)*26:0;q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,c.width,c.height);
- const s=Math.min(h/232,w/165)*d*(a.id==='rabbit'?.9:a.id==='horse'?.76:a.k>1.05?.98:1.06);q.translate(c.width/2-15*s,c.height*.7);q.scale(s,s);el(q,0,1,42,7,'rgba(110,70,40,.15)');q.translate(0,-up);const bl=(t+a.n.charCodeAt(3)*.37)%3>2.86;
+ const s=Math.min(h/232,w/165)*d*(a.id==='rabbit'?.9:a.id==='horse'?.76:a.k>1.05?.98:1.06);q.translate(c.width/2-15*s,c.height*.7);q.scale(s,s);el(q,0,1,42,7,'rgba(110,70,40,.15)');q.translate(0,-up);const bl=(t+a.n.charCodeAt(0)*.37)%3>2.86;
  if(on){const z=Math.sin(t*(12+a.s*3));q.scale(1+z*.05,1-z*.05)}
- animal(q,a,on?t*(6+a.s*1.5):Math.sin(t*2+a.s)*.25,{run:on?1:.4,ex:on?(hq<1?'happy':a.mood[Math.floor(t*.7+a.n.charCodeAt(3))%4]):bl?'blink':'run',t})}}
+ animal(q,a,on?t*(6+a.s*1.5):Math.sin(t*2+a.s)*.25,{run:on?1:.4,ex:on?(hq<1?'happy':a.mood[Math.floor(t*.7+a.n.charCodeAt(0))%4]):bl?'blink':'run',t})}}
 // 휴대폰이 버거워하면 선명도를 낮춰 부드럽게, 시간은 실제 시계대로 흐른다(항상 30초 안)
 let cf=0,slow=0;function frame(now){const dt=cl((now-last)/1000,0,1);last=now;if(dt<.3){slow=slow*.97+dt*.03;if(slow>.026&&Q>1){Q=Q>1.5?1.5:1;slow=.012;fit()}}if(mode==='race'){for(const p of parts){p.l-=dt;p.x+=p.vx*dt;p.vy+=p.g*dt;p.y+=p.vy*dt}parts=parts.filter(p=>p.l>0);step(dt);Snd.tick()}draw(dt);if(mode==='pick'&&++cf%2)cards(now);if(mode==='home'&&++cf%2)home(now);requestAnimationFrame(frame)}
 upd();requestAnimationFrame(frame);
