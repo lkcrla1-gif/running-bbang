@@ -24,24 +24,26 @@ const T0=2.4; // 셋, 둘, 하나
 /* 고르기 */
 const SPD=['','느림보','느긋해요','보통','빨라요','쌩쌩'],SC=['','#7bbf6a','#5fb3c9','#e5a93a','#f08a4b','#ee5f78'];
 A.forEach((a,i)=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<canvas></canvas><i style="background:${SC[a.s]}">${SPD[a.s]}</i><b>${a.n}</b><s>${a.sk}</s><u></u>`;b.setAttribute('aria-label',a.n);$('grid').append(b);a.card=b;a.no=b.lastChild;a.cc=b.firstChild;
- const tg=()=>{Snd.init();if(sel.delete(i))Snd.unpop();else{sel.add(i);Snd.pop();a.hop=performance.now()}upd()};b.onpointerdown=tg;b.onclick=e=>{if(e.detail===0)tg();else Snd.init()}});
-const TC=['#ff5964','#3f8efc','#22a86b','#ff9a1f'],TNM=['빨강팀','파랑팀','초록팀','주황팀'];
-const need=()=>team?TN*2:2,mix=o=>{for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o};
+ const tg=()=>{Snd.init();note='';if(team&&!(sel.has(i)&&a.tm===cur)){if(cnt(cur)>=TMAXN){note='한 팀은 '+TMAXN+'명까지예요';Snd.unpop()}else{sel.add(i);a.tm=cur;Snd.pop();a.hop=performance.now()}}else if(sel.delete(i))Snd.unpop();else{sel.add(i);Snd.pop();a.hop=performance.now()}upd()};b.onpointerdown=tg;b.onclick=e=>{if(e.detail===0)tg();else Snd.init()}});
+const TC=['#ff5964','#3f8efc','#22a86b','#ff9a1f'],TNM=['1팀','2팀','3팀','4팀'],TMAXN=6;let cur=0,note=''; // cur: 지금 고르는 팀, A[i].tm: 그 친구의 팀
+const need=()=>team?TN*2:2,cnt=t=>[...sel].filter(i=>A[i].tm===t).length,ready=()=>team?[...Array(TN).keys()].every(t=>cnt(t)>1):sel.size>1,mix=o=>{for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o};
 const TALL=a=>({rabbit:166,horse:152,chick:150,snail:146,turtle:116}[a.id]||132)*a.k;
-function upd(){A.forEach((a,i)=>{a.card.classList.toggle('on',sel.has(i));a.card.setAttribute('aria-pressed',sel.has(i));const k=[...sel].indexOf(i);if(k>=0){a.no.textContent=k+1;a.no.style.background=a.card.style.borderColor=team?TC[k%TN]:NC[k]}else a.card.style.borderColor='';const tg=a.card.children[1],on=team&&k>=0;tg.textContent=on?TNM[k%TN]:SPD[a.s];tg.style.background=on?TC[k%TN]:SC[a.s]});const n=sel.size;$('ttl').textContent=team?'팀전 릴레이':'개인전';$('sub').textContent=team?(n<need()?need()+'명 이상 골라요':n%TN?'적은 팀은 두 번 뛰기':'꼴찌팀이 쏜다!'):n<2?'고르는 순서대로 번호가 생겨요':'꼴찌가 쏜다!';$('go').disabled=n<need();for(const i of['tn','mix'])$(i).style.display=team?'':'none';$('tn').textContent=TN+'팀';$('all').textContent=n===12?'지우기':'모두';$('snd').textContent=Snd.on?'소리 켬':'소리 끔';localStorage.sel=JSON.stringify([...sel])}
+const tabs=[0,1,2,3].map(t=>$('t'+t)),small=()=>{let m=0;for(let t=1;t<TN;t++)if(cnt(t)<cnt(m))m=t;return m}; // 사람이 가장 적은 팀
+function upd(){A.forEach((a,i)=>{a.card.classList.toggle('on',sel.has(i));a.card.setAttribute('aria-pressed',sel.has(i));const k=[...sel].indexOf(i);if(k>=0){a.no.textContent=k+1;a.no.style.background=a.card.style.borderColor=team?TC[a.tm]:NC[k]}else a.card.style.borderColor='';const tg=a.card.children[1],on=team&&k>=0;tg.textContent=on?TNM[a.tm]:SPD[a.s];tg.style.background=on?TC[a.tm]:SC[a.s]});const n=sel.size;$('ttl').textContent='개인전';$('ttl').style.display=team?'none':'';$('sub').textContent=team?note||(TN>3?'':cnt(cur)<2?TNM[cur]+' 친구를 골라요':ready()?'꼴찌팀이 쏜다!':'다른 팀도 2명 이상!'):n<2?'고르는 순서대로 번호가 생겨요':'꼴찌가 쏜다!';$('go').disabled=!ready();tabs.forEach((b,t)=>{b.style.display=team&&t<TN?'':'none';b.textContent=TNM[t]+' '+cnt(t)+(TN<3?'명':'');b.classList.toggle('on',t===cur);b.style.setProperty('--c',TC[t]);b.setAttribute('aria-pressed',t===cur)});$('tn').style.display=team?'':'none';$('tn').textContent=TN<4?'+팀':'2팀만';$('all').textContent=n===12?'지우기':'모두';$('snd').textContent=Snd.on?'소리 켬':'소리 끔';localStorage.sel=JSON.stringify([...sel])}
 $('snd').onclick=()=>{Snd.set(!Snd.on);upd()};
-$('all').onclick=()=>{Snd.init();Snd.pop();if(sel.size===12)sel.clear();else A.forEach((_,i)=>sel.add(i));upd()};
-$('rnd').onclick=()=>{Snd.init();Snd.pop();const n=Math.max(need(),Math.min(sel.size||4,team?12:11)),o=A.map((_,i)=>i);for(let i=11;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}sel=new Set(o.slice(0,n));A.forEach((a,i)=>{if(sel.has(i))a.hop=performance.now()});upd()};
+$('all').onclick=()=>{Snd.init();Snd.pop();if(sel.size===12)sel.clear();else A.forEach((a,i)=>{if(!sel.has(i)){if(team)a.tm=small();sel.add(i)}});upd()};
+$('rnd').onclick=()=>{Snd.init();Snd.pop();const n=Math.max(need(),Math.min(sel.size||4,team?12:11)),o=A.map((_,i)=>i);for(let i=11;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}sel=new Set(o.slice(0,n));if(team)[...sel].forEach((i,k)=>A[i].tm=k%TN);A.forEach((a,i)=>{if(sel.has(i))a.hop=performance.now()});upd()};
 $('go').onclick=$('again').onclick=()=>{Snd.init();start()};$('back').onclick=()=>show('pick');
-for(const[i,v]of[['solo',false],['team',true]])$(i).onclick=()=>{Snd.init();Snd.pop();team=v;show('pick')};$('home0').onclick=()=>show('home');
-$('tn').onclick=()=>{Snd.pop();TN=TN>3?2:TN+1;localStorage.tn=TN;upd()};$('mix').onclick=()=>{Snd.pop();sel=new Set(mix([...sel]));for(const i of sel)A[i].hop=performance.now();upd()};
+for(const[i,v]of[['solo',false],['team',true]])$(i).onclick=()=>{Snd.init();Snd.pop();team=v;note='';cur=0;if(v){for(const i of[...sel])if(!(A[i].tm<TN))sel.delete(i)}else for(const a of A)a.tm=undefined;show('pick')};$('home0').onclick=()=>show('home');
+$('tn').onclick=()=>{Snd.pop();note='';TN=TN>3?2:TN+1;localStorage.tn=TN;for(const i of[...sel])if(A[i].tm>=TN)sel.delete(i);cur=TN>2?TN-1:0;upd()};
+tabs.forEach((b,t)=>b.onclick=()=>{Snd.pop();note='';cur=t;upd()});
 function show(m){mode=m;$('home').classList.toggle('on',m==='home');$('pick').classList.toggle('on',m==='pick');$('res').classList.toggle('on',m==='res');if(m==='pick'||m==='home'){Snd.mus(false);R=null;cam=0;zoom=1;upd()}}
 window.onBack=()=>{if(mode==='home')return false;show(mode==='pick'?'home':'pick');return true};
 
 /* 경주 */
 function start(){
  const nos=[...sel],ids=[...sel];for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
- let tm=null;if(team){tm=Array.from({length:TN},(_,t)=>({t,mem:nos.filter((_,k)=>k%TN===t).map(i=>({a:A[i],no:nos.indexOf(i)+1}))}));const m=Math.max(...tm.map(q=>q.mem.length));for(const q of tm)q.legs=Array.from({length:m},(_,k)=>q.mem[k%q.mem.length]);mix(tm)}
+ let tm=null;if(team){tm=Array.from({length:TN},(_,t)=>({t,mem:nos.filter(i=>A[i].tm===t).map(i=>({a:A[i],no:nos.indexOf(i)+1}))}));const m=Math.max(...tm.map(q=>q.mem.length));for(const q of tm)q.legs=Array.from({length:m},(_,k)=>q.mem[k%q.mem.length]);mix(tm)}
  R=makeRace(tm?tm.map(q=>q.legs.map(z=>z.a)):ids.map(i=>A[i]));R.team=!!tm;const n=R.rs.length;R.zone=tm?tm[0].legs.slice(1).map((_,k)=>(k+1)*LEN/tm[0].legs.length):[];R.sc=n<=3?.92:n<=5?.82:n<=8?.78:.74;
  R.rs.forEach((r,i)=>{if(tm){r.tm=tm[i];r.leg=0;r.old=[];r.a=r.tm.legs[0].a;r.no=r.tm.legs[0].no;r.col=TC[r.tm.t]}else{r.a=A[ids[i]];r.no=nos.indexOf(ids[i])+1;r.col=NC[r.no-1]}r.open={};r.y=n===1?300:lerp(n<=3?250:n<=6?228:212,n<=3?362:380,i/(n-1));r.ph=i;r.e=0;r.hit={}});
  R.throws=[];for(const r of R.rs)for(const e of r.ev)if(e.from!==undefined)R.throws.push({r,e,by:R.rs[e.from]});
