@@ -1,0 +1,1 @@
+{"name": "편의점 런닝빵", "short_name": "런닝빵", "start_url": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#8fd8ff", "theme_color": "#8fd8ff", "icons": [{"src": "icon.png", "sizes": "any", "type": "image/png"}]}

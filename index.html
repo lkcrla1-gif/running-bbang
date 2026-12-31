@@ -1,10 +1,12 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="description" content="귀여운 동물을 골라 편의점까지 달리기! 꼴찌가 쏜다. 최대 12명"><meta name="theme-color" content="#8fd8ff"><meta property="og:type" content="website"><meta property="og:title" content="편의점 런닝빵"><meta property="og:description" content="귀여운 동물을 골라 편의점까지 달리기! 꼴찌가 쏜다"><meta property="og:url" content="https://lkcrla1-gif.github.io/running-bbang/"><meta property="og:image" content="https://lkcrla1-gif.github.io/running-bbang/thumb.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><title>편의점 런닝빵</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="description" content="귀여운 동물을 골라 편의점까지 달리기! 꼴찌가 쏜다. 최대 12명"><meta name="theme-color" content="#8fd8ff"><meta property="og:type" content="website"><meta property="og:title" content="편의점 런닝빵"><meta property="og:description" content="귀여운 동물을 골라 편의점까지 달리기! 꼴찌가 쏜다"><meta property="og:url" content="https://lkcrla1-gif.github.io/running-bbang/"><meta property="og:image" content="https://lkcrla1-gif.github.io/running-bbang/thumb.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="런닝빵"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><title>편의점 런닝빵</title>
 <style>
 *{box-sizing:border-box;touch-action:manipulation;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{height:100%;overflow:hidden;background:#8fd8ff;font-family:"SamsungOneUI","Noto Sans KR","Malgun Gothic",sans-serif;font-weight:800;color:#5a3b36}
 #stage{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%}
 .scr{position:absolute;inset:0;display:none;padding:calc(2.4*var(--vh)) calc(4.5*var(--vw)) calc(2.4*var(--vh)) calc(4.5*var(--vw))}
+#stage{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}#stage.turn{--sl:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-bottom,0px)}
+.scr{padding-left:max(calc(3*var(--vw)),calc(var(--sl) + 6px));padding-right:max(calc(3*var(--vw)),calc(var(--sr) + 6px))}
 .scr.on{display:flex}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
 #pick{flex-direction:column;gap:calc(2*var(--vh))}
@@ -30,6 +32,6 @@ h1{font-size:calc(7.6*var(--vh));font-weight:900;color:#fff;letter-spacing:-.03e
 #list span{color:#e8637f;min-width:calc(5.4*var(--vh))}
 .btns{display:flex;flex-direction:column;gap:calc(2.4*var(--vh))}
 </style></head><body><div id="stage"><canvas id="cv"></canvas>
-<div class="scr on" id="pick"><div class="top"><h1>편의점 런닝빵</h1><div class="sub" id="sub"></div><button class="b" id="snd"></button><button class="b" id="rnd">아무나</button><button class="b" id="all">모두</button><button class="b go" id="go">출발!</button></div><div id="grid"></div></div>
+<div class="scr on" id="pick"><div class="top"><h1>편의점 런닝빵</h1><div class="sub" id="sub"></div><button class="b" id="full">크게</button><button class="b" id="snd"></button><button class="b" id="rnd">아무나</button><button class="b" id="all">모두</button><button class="b go" id="go">출발!</button></div><div id="grid"></div></div>
 <div class="scr" id="res"><div id="list"></div><div class="btns"><button class="b go" id="again">한 번 더!</button><button class="b" id="back">친구 고르기</button></div></div></div>
-<script src="sim.js?v=261231084517"></script><script src="animals.js?v=261231084517"></script><script src="sound.js?v=261231084517"></script><script src="game.js?v=261231084517"></script></body></html>
+<script src="sim.js?v=261231102226"></script><script src="animals.js?v=261231102226"></script><script src="sound.js?v=261231102226"></script><script src="game.js?v=261231102226"></script></body></html>

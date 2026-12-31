@@ -1,11 +1,20 @@
 const $=i=>document.getElementById(i),cv=$('cv'),g=cv.getContext('2d'),H=400;let W=800,K=1,Q=2;
 // 화면: 휴대폰을 세워 들면 게임을 옆으로 눕혀 꽉 채운다
-function fit(){const iw=innerWidth,ih=innerHeight,turn=ih>iw&&matchMedia('(pointer:coarse)').matches;let w=turn?ih:iw,h=turn?iw:ih,oy=0;if(!turn&&h>w/1.5){oy=(h-w/1.5)/2;h=w/1.5}
- const st=$('stage').style;st.width=w+'px';st.height=h+'px';st.setProperty('--vw',w/100+'px');st.setProperty('--vh',h/100+'px');st.transform=turn?`translateX(${iw}px) rotate(90deg)`:`translateY(${oy}px)`;
+function fit(){const iw=innerWidth,ih=innerHeight,turn=ih>iw&&matchMedia('(pointer:coarse)').matches;let w=turn?ih:iw,h=turn?iw:ih,oy=0;if(!turn&&h>w/1.3){oy=(h-w/1.3)/2;h=w/1.3}
+ const st=$('stage').style;$('stage').classList.toggle('turn',turn);st.width=w+'px';st.height=h+'px';st.setProperty('--vw',w/100+'px');st.setProperty('--vh',Math.min(h/100,w/178)+'px');st.transform=turn?`translateX(${iw}px) rotate(90deg)`:`translateY(${oy}px)`;
  const d=Math.min(devicePixelRatio||1,Q);cv.width=w*d;cv.height=h*d;K=cv.height/H;W=cv.width/K}
 if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r||0,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
 const NC=['#ff5964','#3f8efc','#22a86b','#ff9a1f','#9b5de5','#f0559f','#14a5b8','#b5762f','#6b7bd6','#7fae22','#d9483b','#5a5566'];
 addEventListener('resize',fit);fit();
+// 전체 화면: 누르거나 가로로 돌리면 주소창까지 없앤다. 스스로 나가면 다시 돌리거나 단추를 누를 때까지 그대로 둔다
+{const D=document,fsOn=()=>D.fullscreenElement||D.webkitFullscreenElement,fsOk=D.fullscreenEnabled||D.webkitFullscreenEnabled;let fsNo=!matchMedia('(pointer:coarse)').matches;
+function full(){if(!fsOk||fsOn())return;const e=D.documentElement;try{const q=e.requestFullscreen?e.requestFullscreen({navigationUI:'hide'}):e.webkitRequestFullscreen();if(q)q.catch(()=>{})}catch(x){}}
+const refit=()=>{fit();setTimeout(fit,150);setTimeout(fit,500)}; // 돌린 직후엔 크기가 늦게 바뀌는 휴대폰이 있다
+const turned=()=>{refit();if(matchMedia('(pointer:coarse)').matches){fsNo=false;if(innerWidth>innerHeight)full()}};
+if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',turned);else addEventListener('orientationchange',turned);
+for(const n of['fullscreenchange','webkitfullscreenchange'])D.addEventListener(n,()=>{if(!fsOn())fsNo=true;$('full').textContent=fsOn()?'작게':'크게';refit()});
+D.addEventListener('click',e=>{if(e.target.id!=='full'&&!fsNo)full()});
+$('full').style.display=fsOk?'':'none';$('full').onclick=()=>{if(fsOn())(D.exitFullscreen||D.webkitExitFullscreen).call(D);else{fsNo=false;full()}};}
 const josa=(w,a,b)=>w+((w.charCodeAt(w.length-1)-0xac00)%28?a:b),FONT='"SamsungOneUI","Noto Sans KR","Malgun Gothic",sans-serif';
 const rnd=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
 let mode='pick',sel=new Set(),R=null,T=0,last=0,parts=[],cam=0,zoom=1,msg='',msgT=0,shake=0,conf=[],camY=0;
@@ -73,7 +82,7 @@ function step(dt){
  if(T>R.end){if(!R.foc){R.foc=1;R.fz=cl(205/(({rabbit:166,horse:152,chick:150,snail:146,turtle:116}[L.a.id]||132)*L.a.k*R.sc),1.1,1.75);Snd.lose();shake=.7;say(L.no+'번 '+L.a.n+' 꼴찌!');msgT=3;talk(L,'설마… 나야?',2.2)}
   const e=1-Math.exp(-dt*6),z=R.fz;zoom=lerp(zoom,z,e);cam=lerp(cam,L.X+sk(L.y)+10-W/zoom/2,e);camY=lerp(camY,-30/zoom-(L.y-H),e)}
  msgT-=dt;if(T>R.end+1.9&&mode==='race'){show('res');result()}}
-function result(){R.t0=performance.now();Snd.drum();const L=$('list'),m=R.order.slice(1,-1);L.innerHTML='';m.forEach((r,i)=>{const d=document.createElement('div');d.innerHTML=`<span>${i+2}등</span><u style="background:${r.col}">${r.no}</u>${r.a.n}`;L.append(d)});L.style.gridTemplateColumns=m.length>5?'1fr 1fr':'1fr'}
+function result(){R.t0=performance.now();Snd.drum();const L=$('list'),m=R.order.slice(1,-1);L.innerHTML='';m.forEach((r,i)=>{const d=document.createElement('div');d.innerHTML=`<span>${i+2}등</span><u style="background:${r.col}">${r.no}</u>${r.a.n}`;L.append(d)});L.style.gridTemplateColumns='1fr'}
 
 /* 그리기 */
 function bg(c,z){ // 하늘과 먼 언덕
@@ -206,25 +215,25 @@ function podium(){const t=performance.now()/1000,q=(performance.now()-R.t0)/1000
  at(g,cx,336,0,()=>{g.translate(0,-186);store(0)},1.2,1.2); // 뒤에 편의점
  pth(g,`M${cx-34} 0H${cx+34}L${cx+158} 372H${cx-158}Z`,'rgba(255,246,190,.3)');el(g,cx,370,158,22,'rgba(255,246,190,.55)'); // 조명
  // 1등
- const fx=W*.17,fs=Math.min(.95,128/tall(F)),up=Math.abs(Math.sin(t*5))*14;g.beginPath();g.roundRect(fx-54,316,108,110,14);g.fillStyle='#ffd95c';g.fill();g.strokeStyle='#fff';g.lineWidth=5;g.stroke();text('1등',fx,350,30,'#fff','rgba(150,95,20,.6)',6);
+ const fx=W*(W<620?.13:.17),fs=Math.min(.95,128/tall(F)),up=Math.abs(Math.sin(t*5))*14;g.beginPath();g.roundRect(fx-54,316,108,110,14);g.fillStyle='#ffd95c';g.fill();g.strokeStyle='#fff';g.lineWidth=5;g.stroke();text('1등',fx,350,30,'#fff','rgba(150,95,20,.6)',6);
  g.save();g.translate(fx-10,316-up);g.scale(fs,fs);animal(g,F.a,t*5,{run:.4,ex:'happy',t});g.restore();const ft=316-up-tall(F)*fs;crown(fx+4,ft-2,1.1);badge(fx+4,ft-38,F,1.05);
  text(F.no+'번 '+F.a.n,fx,386,17,'#fff','rgba(60,40,90,.8)',5);F.say='잘 먹을게~!';F.say0=T-1;bubble(F,fx+4,ft-60);
  // 꼴찌
- const k=q<.35?2.4-1.4*Math.pow(q/.35,2):1+Math.max(0,.55-q)*.35,S=Math.min(1.75,212/tall(L))*k,X=cx-14*S/k,sh=q<.7?Math.sin(q*80)*(.7-q)*9:0,cry=Math.floor(t*.7)%2,Y=374;
+ const k=q<.35?2.4-1.4*Math.pow(q/.35,2):1+Math.max(0,.55-q)*.35,S=Math.min(1.75,212/tall(L),W*.0027)*k,X=cx-14*S/k,sh=q<.7?Math.sin(q*80)*(.7-q)*9:0,cry=Math.floor(t*.7)%2,Y=374;
  el(g,cx,Y+1,70*S*.8,11,'rgba(80,50,60,.3)');g.save();g.translate(X+sh,Y);g.scale(S*(1+Math.sin(t*9)*.012),S*(1-Math.sin(t*9)*.012));animal(g,L.a,Math.sin(t*3)*.3,{run:.3,ex:cry?'dizzy':'try',t,band:L.col});g.restore();
  const hx=X+(L.a.hx+9)*S*L.a.k,hy=Y+(L.a.hy+4)*S*L.a.k;for(const m of[-1,1])for(let i=0;i<3;i++){const p=(t*1.3+i/3)%1;el(g,hx+m*(30+p*40)*S*.8,hy-10+p*p*95-p*34,4.5,7.5,`rgba(120,205,255,${1-p*.8})`,'rgba(60,140,210,.6)',1.2,-m*.5)}
  // 번쩍 든 카드와 간식 봉투
  at(g,cx+112,236+Math.sin(t*6)*7,.18+Math.sin(t*6)*.12,()=>{g.beginPath();g.roundRect(-34,-22,68,44,7);g.fillStyle='#2f2b3d';g.fill();g.strokeStyle='#ffd95c';g.lineWidth=3;g.stroke();g.fillStyle='#ffd95c';g.fillRect(-25,-10,14,11);text('꼴찌카드',4,11,11.5,'#ffd95c');star(22,-10,7,'#fff6c9')});
- [[-124,'삼각김밥','#22a86b'],[118,'과자','#ff7f98']].forEach(([dx,w,c],i)=>at(g,cx+dx,368,Math.sin(t*4+i)*.05,()=>{pth(g,'M-14-46Q0-74 14-46',null,c,4);g.beginPath();g.roundRect(-30,-48,60,50,7);g.fillStyle='#fff';g.fill();g.strokeStyle=c;g.lineWidth=3.5;g.stroke();text(w,0,-22,13,c)}));
+ [[-124,'삼각김밥','#22a86b'],[118,'과자','#ff7f98']].forEach(([dx,w,c],i)=>at(g,cx+dx*Math.min(1,W/620),368,Math.sin(t*4+i)*.05,()=>{pth(g,'M-14-46Q0-74 14-46',null,c,4);g.beginPath();g.roundRect(-30,-48,60,50,7);g.fillStyle='#fff';g.fill();g.strokeStyle=c;g.lineWidth=3.5;g.stroke();text(w,0,-22,13,c)}));
  badge(cx,Y-tall(L)*S/k-13,L,1.35);
  // 문구가 쾅!
  const z=q<.3?0:q<.5?2.2-1.2*(q-.3)/.2:1+Math.sin(t*5)*.025;if(z)at(g,cx,58,-.025,()=>text('편의점 내가 쏜다!',0,0,Math.min(58,W*.082),'#fff','#ff4f6d',15),z,z);
  text(`꼴찌 ${L.no}번 ${L.a.n}`,cx,17,18,'#ffe27a','rgba(50,30,80,.85)',6)}
 function cards(now){for(const a of A){const c=a.cc,w=c.clientWidth,h=c.clientHeight;if(!w)continue;const d=Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
  const q=c.getContext('2d'),on=a.card.classList.contains('on'),t=now/1000,hq=(now-(a.hop||-1e9))/450,up=hq<1?Math.sin(hq*Math.PI)*26:0;q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,c.width,c.height);
- const s=Math.min(h/232,w/165)*d*(a.id==='rabbit'?.9:a.id==='horse'?.76:a.k>1.05?.98:1.06);q.translate(c.width/2-15*s,c.height*.7);q.scale(s,s);el(q,0,1,42,7,'rgba(110,70,40,.15)');q.translate(0,-up);const bl=(t+a.n.charCodeAt(0)*.37)%3>2.86;
+ const s=Math.min(h/232,w/165)*d*(a.id==='rabbit'?.9:a.id==='horse'?.76:a.k>1.05?.98:1.06);q.translate(c.width/2-15*s,c.height*.7);q.scale(s,s);el(q,0,1,42,7,'rgba(110,70,40,.15)');q.translate(0,-up);const bl=(t+a.n.charCodeAt(3)*.37)%3>2.86;
  if(on){const z=Math.sin(t*(12+a.s*3));q.scale(1+z*.05,1-z*.05)}
- animal(q,a,on?t*(6+a.s*1.5):Math.sin(t*2+a.s)*.25,{run:on?1:.4,ex:on?(hq<1?'happy':a.mood[Math.floor(t*.7+a.n.charCodeAt(0))%4]):bl?'blink':'run',t})}}
+ animal(q,a,on?t*(6+a.s*1.5):Math.sin(t*2+a.s)*.25,{run:on?1:.4,ex:on?(hq<1?'happy':a.mood[Math.floor(t*.7+a.n.charCodeAt(3))%4]):bl?'blink':'run',t})}}
 // 휴대폰이 버거워하면 선명도를 낮춰 부드럽게, 시간은 실제 시계대로 흐른다(항상 30초 안)
 let cf=0,slow=0;function frame(now){const dt=cl((now-last)/1000,0,1);last=now;if(dt<.3){slow=slow*.97+dt*.03;if(slow>.026&&Q>1){Q=Q>1.5?1.5:1;slow=.012;fit()}}if(mode==='race'){for(const p of parts){p.l-=dt;p.x+=p.vx*dt;p.vy+=p.g*dt;p.y+=p.vy*dt}parts=parts.filter(p=>p.l>0);step(dt);Snd.tick()}draw(dt);if(mode==='pick'&&++cf%2)cards(now);requestAnimationFrame(frame)}
 upd();requestAnimationFrame(frame);
