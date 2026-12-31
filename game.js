@@ -82,7 +82,7 @@ function step(dt){
  if(T>R.end){if(!R.foc){R.foc=1;R.fz=cl(205/(({rabbit:166,horse:152,chick:150,snail:146,turtle:116}[L.a.id]||132)*L.a.k*R.sc),1.1,1.75);Snd.lose();shake=.7;say(L.no+'번 '+L.a.n+' 꼴찌!');msgT=3;talk(L,'설마… 나야?',2.2)}
   const e=1-Math.exp(-dt*6),z=R.fz;zoom=lerp(zoom,z,e);cam=lerp(cam,L.X+sk(L.y)+10-W/zoom/2,e);camY=lerp(camY,-30/zoom-(L.y-H),e)}
  msgT-=dt;if(T>R.end+1.9&&mode==='race'){show('res');result()}}
-function result(){R.t0=performance.now();Snd.drum();const L=$('list'),m=R.order.slice(1,-1);L.innerHTML='';m.forEach((r,i)=>{const d=document.createElement('div');d.innerHTML=`<span>${i+2}등</span><u style="background:${r.col}">${r.no}</u>${r.a.n}`;L.append(d)});L.style.gridTemplateColumns='1fr'}
+function result(){R.t0=performance.now();Snd.drum();const L=$('list'),m=R.order;L.innerHTML='';m.forEach((r,i)=>{const d=document.createElement('div');if(i===m.length-1)d.className='last';d.innerHTML=`<span>${i===m.length-1?'꼴찌':i+1+'등'}</span><u style="background:${r.col}">${r.no}</u>${r.a.n}`;L.append(d)});L.style.gridTemplateColumns='1fr'}
 
 /* 그리기 */
 function bg(c,z){ // 하늘과 먼 언덕
@@ -215,9 +215,9 @@ function podium(){const t=performance.now()/1000,q=(performance.now()-R.t0)/1000
  at(g,cx,336,0,()=>{g.translate(0,-186);store(0)},1.2,1.2); // 뒤에 편의점
  pth(g,`M${cx-34} 0H${cx+34}L${cx+158} 372H${cx-158}Z`,'rgba(255,246,190,.3)');el(g,cx,370,158,22,'rgba(255,246,190,.55)'); // 조명
  // 1등
- const fx=W*(W<620?.13:.17),fs=Math.min(.95,128/tall(F)),up=Math.abs(Math.sin(t*5))*14;g.beginPath();g.roundRect(fx-54,316,108,110,14);g.fillStyle='#ffd95c';g.fill();g.strokeStyle='#fff';g.lineWidth=5;g.stroke();text('1등',fx,350,30,'#fff','rgba(150,95,20,.6)',6);
+ const fx=W*(W<620?.13:.17),fs=Math.min(.95,128/tall(F)),up=Math.abs(Math.sin(t*3))*4;g.save();g.translate(fx,H);g.scale(.68,.68);g.translate(-fx,-H);g.beginPath();g.roundRect(fx-54,316,108,110,14);g.fillStyle='#ffd95c';g.fill();g.strokeStyle='#fff';g.lineWidth=5;g.stroke();text('1등',fx,350,30,'#fff','rgba(150,95,20,.6)',6);
  g.save();g.translate(fx-10,316-up);g.scale(fs,fs);animal(g,F.a,t*5,{run:.4,ex:'happy',t});g.restore();const ft=316-up-tall(F)*fs;crown(fx+4,ft-2,1.1);badge(fx+4,ft-38,F,1.05);
- text(F.no+'번 '+F.a.n,fx,386,17,'#fff','rgba(60,40,90,.8)',5);F.say='잘 먹을게~!';F.say0=T-1;bubble(F,fx+4,ft-60);
+ text(F.no+'번 '+F.a.n,fx,386,17,'#fff','rgba(60,40,90,.8)',5);g.restore();
  // 꼴찌
  const k=q<.35?2.4-1.4*Math.pow(q/.35,2):1+Math.max(0,.55-q)*.35,S=Math.min(1.75,212/tall(L),W*.0027)*k,X=cx-14*S/k,sh=q<.7?Math.sin(q*80)*(.7-q)*9:0,cry=Math.floor(t*.7)%2,Y=374;
  el(g,cx,Y+1,70*S*.8,11,'rgba(80,50,60,.3)');g.save();g.translate(X+sh,Y);g.scale(S*(1+Math.sin(t*9)*.012),S*(1-Math.sin(t*9)*.012));animal(g,L.a,Math.sin(t*3)*.3,{run:.3,ex:cry?'dizzy':'try',t,band:L.col});g.restore();
@@ -227,7 +227,7 @@ function podium(){const t=performance.now()/1000,q=(performance.now()-R.t0)/1000
  [[-124,'삼각김밥','#22a86b'],[118,'과자','#ff7f98']].forEach(([dx,w,c],i)=>at(g,cx+dx*Math.min(1,W/620),368,Math.sin(t*4+i)*.05,()=>{pth(g,'M-14-46Q0-74 14-46',null,c,4);g.beginPath();g.roundRect(-30,-48,60,50,7);g.fillStyle='#fff';g.fill();g.strokeStyle=c;g.lineWidth=3.5;g.stroke();text(w,0,-22,13,c)}));
  badge(cx,Y-tall(L)*S/k-13,L,1.35);
  // 문구가 쾅!
- const z=q<.3?0:q<.5?2.2-1.2*(q-.3)/.2:1+Math.sin(t*5)*.025;if(z)at(g,cx,58,-.025,()=>text('편의점 내가 쏜다!',0,0,Math.min(58,W*.082),'#fff','#ff4f6d',15),z,z);
+ const z=q<.3?0:q<.5?2.2-1.2*(q-.3)/.2:1+Math.sin(t*5)*.025;if(z)at(g,cx,58,-.025,()=>text('편의점 내가 쏜다!',0,0,Math.min(58,W*.073),'#fff','#ff4f6d',15),z,z);
  text(`꼴찌 ${L.no}번 ${L.a.n}`,cx,17,18,'#ffe27a','rgba(50,30,80,.85)',6)}
 function cards(now){for(const a of A){const c=a.cc,w=c.clientWidth,h=c.clientHeight;if(!w)continue;const d=Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
  const q=c.getContext('2d'),on=a.card.classList.contains('on'),t=now/1000,hq=(now-(a.hop||-1e9))/450,up=hq<1?Math.sin(hq*Math.PI)*26:0;q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,c.width,c.height);
